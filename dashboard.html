@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Dashboard | Rachma Laundry Mart</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#dc2626',
+            secondary: '#991b1b',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .fade-up {
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fadeUp .6s ease-out forwards;
+    }
+    .delay-1 { animation-delay: .1s }
+    .delay-2 { animation-delay: .2s }
+    .delay-3 { animation-delay: .3s }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-gray-100 text-gray-800 max-w-md mx-auto min-h-screen">
+
+<!-- HEADER -->
+<header class="bg-gradient-to-r from-primary to-secondary text-white p-5 rounded-b-3xl sticky top-0 z-10">
+  <div class="flex items-center gap-3">
+    <img src="img/logo1.jpg" class="h-11 w-11 rounded-full shadow">
+    <div>
+      <h1 class="text-lg font-semibold">Dashboard</h1>
+      <p class="text-xs opacity-90">Rachma Laundry Mart</p>
+    </div>
+  </div>
+</header>
+
+<!-- SUMMARY -->
+<section class="-mt-10 px-4">
+  <div class="grid grid-cols-3 gap-3">
+
+    <div class="bg-white rounded-xl shadow p-3 text-center fade-up delay-1">
+      <div class="text-xl">🧾</div>
+      <p class="text-xs text-gray-500">Order</p>
+      <p class="font-bold text-primary">24</p>
+    </div>
+
+    <div class="bg-white rounded-xl shadow p-3 text-center fade-up delay-2">
+      <div class="text-xl">💰</div>
+      <p class="text-xs text-gray-500">Omzet</p>
+      <p class="font-bold text-primary">Rp 1,2jt</p>
+    </div>
+
+    <div class="bg-white rounded-xl shadow p-3 text-center fade-up delay-3">
+      <div class="text-xl">👥</div>
+      <p class="text-xs text-gray-500">Karyawan</p>
+      <p class="font-bold text-primary">4</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- MENU UTAMA -->
+<section class="px-4 mt-6">
+  <h3 class="font-semibold mb-3">Menu Utama</h3>
+
+  <div class="grid grid-cols-2 gap-4 text-sm">
+
+    <a href="cashier.html"
+       class="bg-white rounded-2xl shadow p-4 active:scale-95 fade-up delay-1">
+      <div class="text-3xl mb-2">🧾</div>
+      <p class="font-semibold">Kasir</p>
+      <p class="text-xs text-gray-500 mt-1">Transaksi & struk</p>
+    </a>
+
+    <a href="karyawan.html"
+       class="bg-white rounded-2xl shadow p-4 active:scale-95 fade-up delay-2">
+      <div class="text-3xl mb-2">👥</div>
+      <p class="font-semibold">Karyawan</p>
+      <p class="text-xs text-gray-500 mt-1">Data & absensi</p>
+    </a>
+
+    <a href="layanan.html"
+       class="bg-white rounded-2xl shadow p-4 active:scale-95 fade-up delay-2">
+      <div class="text-3xl mb-2">🧺</div>
+      <p class="font-semibold">Layanan</p>
+      <p class="text-xs text-gray-500 mt-1">Kiloan & satuan</p>
+    </a>
+
+    <a href="antarjemput.html"
+       class="bg-white rounded-2xl shadow p-4 active:scale-95 fade-up delay-3">
+      <div class="text-3xl mb-2">🚚</div>
+      <p class="font-semibold">Antar Jemput</p>
+      <p class="text-xs text-gray-500 mt-1">Kurir laundry</p>
+    </a>
+
+  </div>
+</section>
+
+<!-- INFO -->
+<section class="px-4 mt-6">
+  <div class="bg-primary text-white rounded-2xl p-4 text-sm shadow fade-up delay-3">
+    📢 <strong>Info Hari Ini</strong><br>
+    Laundry express banyak diminati.<br>
+    Pastikan kurir standby.
+  </div>
+</section>
+
+<!-- BOTTOM NAV -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white border-t flex justify-around py-2 text-xs max-w-md mx-auto">
+  <a href="dashboard.html" class="text-primary text-center">
+    <div class="text-xl">📊</div>
+    Dashboard
+  </a>
+  <a href="cashier.html" class="text-center">
+    <div class="text-xl">🧾</div>
+    Kasir
+  </a>
+  <a href="karyawan.html" class="text-center">
+    <div class="text-xl">👥</div>
+    Karyawan
+  </a>
+  <a href="setting.html" class="text-center">
+    <div class="text-xl">⚙️</div>
+    Setting
+  </a>
+</nav>
+
+<div class="h-24"></div>
+
+</body>
+</html>

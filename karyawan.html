@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karyawan & Absensi | Rachma Laundry</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: { primary:'#dc2626' }
+    }
+  }
+}
+</script>
+
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+</style>
+</head>
+
+<body class="bg-gray-100 max-w-md mx-auto min-h-screen text-gray-800">
+
+<!-- AUDIO -->
+<audio id="soundClick" src="https://assets.mixkit.co/sfx/preview/mixkit-soft-click-1125.mp3"></audio>
+<audio id="soundMasuk" src="https://assets.mixkit.co/sfx/preview/mixkit-confirmation-tone-2867.mp3"></audio>
+<audio id="soundPulang" src="https://assets.mixkit.co/sfx/preview/mixkit-interface-click-1126.mp3"></audio>
+
+<!-- HEADER -->
+<header class="bg-primary text-white p-6 rounded-b-3xl">
+  <h1 class="text-lg font-semibold">Karyawan & Absensi</h1>
+  <p class="text-xs opacity-90">Rachma Laundry Mart</p>
+</header>
+
+<!-- TAMBAH KARYAWAN -->
+<section class="px-4 mt-4">
+  <div class="bg-white p-4 rounded-2xl shadow space-y-3">
+    <h2 class="font-semibold text-primary">Tambah Kurir</h2>
+
+    <input id="nama"
+      placeholder="Nama Kurir"
+      class="w-full border p-2 rounded-lg">
+
+    <input value="Kurir" disabled
+      class="w-full border p-2 rounded-lg bg-gray-100 text-gray-500">
+
+    <input id="foto" type="file" accept="image/*" class="text-sm">
+
+    <button onclick="tambahKaryawan()"
+      class="w-full bg-primary text-white py-2 rounded-xl font-semibold">
+      Simpan
+    </button>
+  </div>
+</section>
+
+<!-- DAFTAR -->
+<section class="px-4 mt-5">
+  <h2 class="font-semibold mb-2">Daftar Kurir</h2>
+  <div id="list" class="space-y-3"></div>
+</section>
+
+<script>
+let data = JSON.parse(localStorage.getItem('karyawan')) || [];
+
+/* SOUND */
+function play(id){
+  let s = document.getElementById(id);
+  s.currentTime = 0;
+  s.play();
+}
+
+/* SAVE */
+function save(){
+  localStorage.setItem('karyawan', JSON.stringify(data));
+}
+
+/* TAMBAH */
+function tambahKaryawan(){
+  play('soundClick');
+  let nama = document.getElementById('nama').value;
+  let foto = document.getElementById('foto');
+
+  if(!nama || !foto.files[0]){
+    alert("Lengkapi data!");
+    return;
+  }
+
+  let r = new FileReader();
+  r.onload = e=>{
+    data.push({
+      nama,
+      jabatan: 'Kurir',
+      foto: e.target.result,
+      masuk: '-',
+      pulang: '-'
+    });
+    save(); render();
+  };
+  r.readAsDataURL(foto.files[0]);
+
+  document.getElementById('nama').value='';
+  document.getElementById('foto').value='';
+}
+
+/* ABSENSI */
+function absensi(i,type){
+  let jam = new Date().toLocaleTimeString('id-ID');
+  data[i][type] = jam;
+
+  if(type === 'masuk') play('soundMasuk');
+  if(type === 'pulang') play('soundPulang');
+
+  save(); render();
+}
+
+/* EDIT */
+function editData(i){
+  play('soundClick');
+  let n = prompt("Edit Nama Kurir", data[i].nama);
+  if(n){
+    data[i].nama = n;
+    save(); render();
+  }
+}
+
+/* HAPUS */
+function hapus(i){
+  play('soundClick');
+  if(confirm("Hapus kurir?")){
+    data.splice(i,1);
+    save(); render();
+  }
+}
+
+/* RENDER */
+function render(){
+  let list = document.getElementById('list');
+  list.innerHTML='';
+  data.forEach((k,i)=>{
+    list.innerHTML += `
+    <div class="bg-white p-3 rounded-2xl shadow flex gap-3 items-center">
+      <img src="${k.foto}" class="w-14 h-14 rounded-full object-cover">
+      <div class="flex-1 text-sm">
+        <p class="font-semibold">${k.nama}</p>
+        <p class="text-xs text-gray-500">${k.jabatan}</p>
+        <p class="text-xs mt-1">Masuk: ${k.masuk}</p>
+        <p class="text-xs">Pulang: ${k.pulang}</p>
+      </div>
+      <div class="flex flex-col gap-1 text-xs">
+        <button onclick="absensi(${i},'masuk')" class="bg-green-500 text-white px-2 py-1 rounded">Masuk</button>
+        <button onclick="absensi(${i},'pulang')" class="bg-blue-500 text-white px-2 py-1 rounded">Pulang</button>
+        <button onclick="editData(${i})" class="bg-yellow-500 text-white px-2 py-1 rounded">Edit</button>
+        <button onclick="hapus(${i})" class="bg-red-500 text-white px-2 py-1 rounded">Hapus</button>
+      </div>
+    </div>`;
+  });
+}
+render();
+</script>
+
+<div class="h-20"></div>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Beli Peralatan | Rachma Laundry Mart</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#7e22ce',
+            secondary: '#dc2626'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-100 max-w-md mx-auto min-h-screen">
+
+<!-- HEADER -->
+<header class="bg-gradient-to-r from-primary to-secondary text-white p-5 rounded-b-3xl shadow sticky top-0 z-10">
+  <div class="flex items-center gap-3">
+    <img src="img/logo1.jpg" class="w-11 h-11 rounded-full object-cover">
+    <div>
+      <h1 class="text-lg font-bold">Rachma Laundry Mart</h1>
+      <p class="text-xs opacity-90">Beli Peralatan Laundry</p>
+    </div>
+  </div>
+</header>
+
+<!-- SEARCH -->
+<section class="px-5 mt-6">
+  <input type="text" placeholder="Cari peralatan laundry..."
+    class="w-full p-3 rounded-2xl border shadow focus:outline-none">
+</section>
+
+<!-- PRODUCT LIST -->
+<section class="px-5 mt-6 space-y-4">
+
+  <!-- PRODUCT CARD -->
+  <div class="bg-white p-4 rounded-2xl shadow flex gap-4">
+    <img src="img/sabun.jpg" class="w-20 h-20 rounded-xl object-cover">
+    <div class="flex-1">
+      <h3 class="font-semibold">Deterjen Laundry</h3>
+      <p class="text-xs text-gray-500">Deterjen khusus laundry profesional</p>
+      <div class="flex justify-between items-center mt-2">
+        <span class="font-semibold text-primary">Rp 50.000</span>
+        <button onclick="beli('Deterjen Laundry', 50000)"
+          class="bg-secondary text-white px-4 py-2 rounded-full text-xs">
+          Beli
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white p-4 rounded-2xl shadow flex gap-4">
+    <img src="img/pewangi.jpg" class="w-20 h-20 rounded-xl object-cover">
+    <div class="flex-1">
+      <h3 class="font-semibold">Pewangi Laundry</h3>
+      <p class="text-xs text-gray-500">Aroma segar & tahan lama</p>
+      <div class="flex justify-between items-center mt-2">
+        <span class="font-semibold text-primary">Rp 45.000</span>
+        <button onclick="beli('Pewangi Laundry', 45000)"
+          class="bg-secondary text-white px-4 py-2 rounded-full text-xs">
+          Beli
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white p-4 rounded-2xl shadow flex gap-4">
+    <img src="img/mesin-cuci.jpg" class="w-20 h-20 rounded-xl object-cover">
+    <div class="flex-1">
+      <h3 class="font-semibold">Mesin Cuci Laundry</h3>
+      <p class="text-xs text-gray-500">Kapasitas besar & hemat listrik</p>
+      <div class="flex justify-between items-center mt-2">
+        <span class="font-semibold text-primary">Rp 5.500.000</span>
+        <button onclick="beli('Mesin Cuci Laundry', 5500000)"
+          class="bg-secondary text-white px-4 py-2 rounded-full text-xs">
+          Beli
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white p-4 rounded-2xl shadow flex gap-4">
+    <img src="img/setrika uap.jpg" class="w-20 h-20 rounded-xl object-cover">
+    <div class="flex-1">
+      <h3 class="font-semibold">Setrika Uap</h3>
+      <p class="text-xs text-gray-500">Cepat, rapi, dan profesional</p>
+      <div class="flex justify-between items-center mt-2">
+        <span class="font-semibold text-primary">Rp 1.250.000</span>
+        <button onclick="beli('Setrika Uap', 1250000)"
+          class="bg-secondary text-white px-4 py-2 rounded-full text-xs">
+          Beli
+        </button>
+      </div>
+      </div>
+    </div>
+    <div class="bg-white p-4 rounded-2xl shadow flex gap-4">
+      <img src="img/hanger.jpg" class="w-20 h-20 rounded-xl object-cover">
+      <div class="flex-1">
+        <h3 class="font-semibold">Plastik & Hanger Laundry</h3>
+        <p class="text-xs text-gray-500">Perlengkapan laundry profesional</p>
+        <div class="flex justify-between items-center mt-2">
+          <span class="font-semibold text-primary">Rp 150.000</span>
+          <button onclick="beli('Plastik & Hanger Laundry', 150000)"
+            class="bg-secondary text-white px-4 py-2 rounded-full text-xs">
+            Beli
+          </button>
+        </div>
+      </div>
+        </div>
+         <div class="bg-white p-4 rounded-2xl shadow flex gap-4">
+        <img src="img/mejasetrika.jpg" class="w-20 h-20 rounded-xl object-cover">
+        <div class="flex-1">
+          <h3 class="font-semibold">Meja Setrika Laundry</h3>
+          <p class="text-xs text-gray-500">Meja setrika tahan panas & kokoh</p>
+          <div class="flex justify-between items-center mt-2">
+            <span class="font-semibold text-primary">Rp 850.000</span>
+            <button onclick="beli('Meja Setrika Laundry', 850000)"
+              class="bg-secondary text-white px-4 py-2 rounded-full text-xs">
+              Beli
+            </button>
+      </div>
+  </div>
+
+</section>
+
+<!-- FOOTER SPACE -->
+<div class="h-24"></div>
+
+<!-- BOTTOM NAV -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white border-t flex justify-around py-2 text-xs max-w-md mx-auto">
+  <div class="text-center text-primary"> 
+    <a href="home.html"></a>
+    <div class="text-xl">🏠</div>Home
+  </div>
+  <div class="text-center text-primary">
+    <a href="layanan.html"></a>
+    <div class="text-xl">🧺</div>Layanan
+  </div>
+  <div class="text-center text-primary">
+    <a href="cashier.html"></a>   
+    <div class="text-xl">🧾</div>Kasir
+  </div>
+  <div class="text-center text-primary">
+    <a href="produk.html"></a>  
+    <div class="text-xl">🛒</div>Produk
+  </div>
+</nav>
+
+<!-- SCRIPT -->
+<script>
+function beli(nama, harga) {
+  let phone = "6285712987757";
+  let pesan = `Halo Rachma Laundry Mart, saya ingin membeli ${nama} dengan harga Rp ${harga.toLocaleString('id-ID')}`;
+  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(pesan)}`, '_blank');
+}
+</script>
+
+</body>
+</html>

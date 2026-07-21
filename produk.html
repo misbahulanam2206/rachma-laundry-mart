@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produk Laundry | Rachma Laundry Mart</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#7e22ce',
+            secondary: '#dc2626',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-gray-100 text-gray-800">
+
+<!-- HEADER -->
+<header class="bg-gradient-to-r from-primary to-secondary text-white p-5 rounded-b-3xl shadow">
+  <h1 class="text-2xl font-bold">Produk Laundry</h1>
+  <p class="text-sm opacity-90">Peralatan & Kebutuhan Profesional</p>
+</header>
+
+<!-- PRODUCT LIST -->
+<main class="p-4 grid grid-cols-1 gap-4 pb-24">
+
+  <!-- Product Card -->
+  <div class="bg-white rounded-2xl shadow overflow-hidden">
+    <img src="img/sabun.jpg" class="h-40 w-full object-cover">
+    <div class="p-4">
+      <h3 class="text-lg font-semibold">Deterjen Laundry</h3>
+      <p class="text-sm text-gray-600 mb-3">
+        Membersihkan maksimal, lembut di serat kain, dan hemat pemakaian.
+      </p>
+      <div class="flex justify-between items-center">
+        <span class="text-primary font-bold">Rp 35.000</span>
+        <button onclick="order('Deterjen Laundry')" 
+          class="bg-secondary text-white px-4 py-2 rounded-xl text-sm">
+          Beli
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow overflow-hidden">
+    <img src="img/pewangi.jpg" class="h-40 w-full object-cover">
+    <div class="p-4">
+      <h3 class="text-lg font-semibold">Pewangi Laundry</h3>
+      <p class="text-sm text-gray-600 mb-3">
+        Aroma tahan lama, segar, dan disukai pelanggan.
+      </p>
+      <div class="flex justify-between items-center">
+        <span class="text-primary font-bold">Hubungi Kami</span>
+        <button onclick="order('Pewangi Laundry')" 
+          class="bg-secondary text-white px-4 py-2 rounded-xl text-sm">
+          Beli
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow overflow-hidden">
+    <img src="img/mesin-cuci.jpg" class="h-40 w-full object-cover">
+    <div class="p-4">
+      <h3 class="text-lg font-semibold">Mesin Cuci Laundry</h3>
+      <p class="text-sm text-gray-600 mb-3">
+        Kapasitas besar, kuat untuk usaha laundry skala kecil–besar.
+      </p>
+      <div class="flex justify-between items-center">
+        <span class="text-primary font-bold">Hubungi Kami</span>
+        <button onclick="order('Mesin Cuci Laundry')" 
+          class="bg-secondary text-white px-4 py-2 rounded-xl text-sm">
+          Tanya
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow overflow-hidden">
+    <img src="img/pengering.jpg" class="h-40 w-full object-cover">
+    <div class="p-4">
+      <h3 class="text-lg font-semibold">Mesin Pengering</h3>
+      <p class="text-sm text-gray-600 mb-3">
+        Proses pengeringan cepat, hemat listrik, aman untuk kain.
+      </p>
+      <div class="flex justify-between items-center">
+        <span class="text-primary font-bold">Hubungi Kami</span>
+        <button onclick="order('Mesin Pengering')" 
+          class="bg-secondary text-white px-4 py-2 rounded-xl text-sm">
+          Tanya
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow overflow-hidden">
+    <img src="img/hanger.jpg" class="h-40 w-full object-cover">
+    <div class="p-4">
+      <h3 class="text-lg font-semibold">Plastik & Hanger Laundry</h3>
+      <p class="text-sm text-gray-600 mb-3">
+        Tampilan rapi & profesional untuk hasil akhir laundry.
+      </p>
+      <div class="flex justify-between items-center">
+        <span class="text-primary font-bold">Hubungi Kami</span>
+        <button onclick="order('Plastik & Hanger')" 
+          class="bg-secondary text-white px-4 py-2 rounded-xl text-sm">
+          Beli
+        </button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- BOTTOM ACTION -->
+<div class="fixed bottom-0 left-0 right-0 bg-white p-4 shadow-xl">
+  <button onclick="order('Produk Laundry')" 
+    class="w-full bg-primary text-white py-4 rounded-2xl font-semibold text-lg">
+    Pesan Produk via WhatsApp
+  </button>
+</div>
+
+<!-- SCRIPT -->
+<script>
+  function order(product) {
+    let phone = "6285712987757";
+    let message = `Halo Rachma Laundry Mart, saya tertarik dengan produk ${product}.`;
+    window.open(
+      `https://wa.me/${phone}?text=${encodeURIComponent(message)}`,
+      "_blank"
+    );
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Laundry Satuan | Rachma Laundry</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{--primary:#dc2626;--secondary:#991b1b;}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",sans-serif;}
+body{background:#f5f7fa;color:#333;}
+header{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;padding:24px;text-align:center;}
+section{padding:30px 20px;max-width:900px;margin:auto;}
+
+table{
+  width:100%;
+  background:#fff;
+  border-radius:16px;
+  box-shadow:0 6px 16px rgba(0,0,0,.1);
+  border-collapse:collapse;
+  overflow:hidden;
+}
+
+th,td{
+  padding:14px;
+  text-align:center;
+  border-bottom:1px solid #eee;
+}
+
+th{
+  background:#fee2e2;
+  color:#7f1d1d;
+}
+
+input{
+  width:60px;
+  padding:6px;
+  text-align:center;
+}
+
+.btn{
+  margin-top:20px;
+  width:100%;
+  padding:14px;
+  background:var(--primary);
+  color:#fff;
+  border:none;
+  border-radius:12px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.btn:hover{background:var(--secondary);}
+
+#struk{
+  margin-top:25px;
+  background:#fff;
+  padding:20px;
+  border-radius:16px;
+  box-shadow:0 6px 16px rgba(0,0,0,.1);
+  display:none;
+}
+
+footer{
+  background:#7f1d1d;
+  color:#fff;
+  text-align:center;
+  padding:16px;
+  margin-top:40px;
+  font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Laundry Satuan</h1>
+<p>Harga per item • Struk otomatis</p>
+</header>
+
+<section>
+
+<table>
+<tr>
+<th>Item</th>
+<th>Harga</th>
+<th>Qty</th>
+</tr>
+
+<tr><td>👔 Kemeja</td><td>Rp 30.000</td><td><input type="number" id="kemeja" value="0"></td></tr>
+<tr><td>👖 Celana</td><td>Rp20.000</td><td><input type="number" id="celana" value="0"></td></tr>
+<tr><td>👗 Dress</td><td>Rp25.000</td><td><input type="number" id="dress" value="0"></td></tr>
+<tr><td>🧥 Jaket</td><td>Rp35.000</td><td><input type="number" id="jaket" value="0"></td></tr>
+<tr><td>👟 Sepatu</td><td>Rp25.000</td><td><input type="number" id="sepatu" value="0"></td></tr>
+<tr><td>🎒 Tas</td><td>Rp20.000</td><td><input type="number" id="tas" value="0"></td></tr>
+<tr><td>🛏️ Selimut</td><td>Rp30.000</td><td><input type="number" id="selimut" value="0"></td></tr>
+
+</table>
+
+<button class="btn" onclick="buatStruk()" >Buat Struk</button>
+
+<div id="struk"></div>
+
+</section>
+
+<footer>
+© 2026 Rachma Laundry
+</footer>
+
+<script>
+function buatStruk(){
+  const harga = {
+    kemeja:5000, celana:6000, dress:10000,
+    jaket:12000, sepatu:25000, tas:20000, selimut:15000
+  };
+
+  let total = 0;
+  let detail = "";
+
+  for(let item in harga){
+    let qty = document.getElementById(item).value;
+    if(qty > 0){
+      let subtotal = qty * harga[item];
+      total += subtotal;
+      detail += `${item} x${qty} = Rp${subtotal.toLocaleString()}%0A`;
+    }
+  }
+
+  if(total === 0){
+    alert("Pilih item terlebih dahulu");
+    return;
+  }
+
+  document.getElementById("struk").style.display="block";
+  document.getElementById("struk").innerHTML = `
+    <h3>🧾 Struk Laundry</h3>
+    <p>Total: <b>Rp${total.toLocaleString()}</b></p>
+    <a class="btn"
+      href="https://wa.me/6285712987757?text=Halo%20Rachma%20Laundry%0A$iniadalahstruk {detail}%0ATotal:%20Rp${total.toLocaleString()}">
+      Kirim ke WhatsApp
+    </a>
+  `;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Setting</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        primary: '#dc2626',
+        secondary: '#991b1b'
+      }
+    }
+  }
+}
+</script>
+</head>
+
+<body class="bg-gray-100 dark:bg-gray-900 max-w-md mx-auto min-h-screen text-gray-800 dark:text-gray-200 transition">
+
+<!-- HEADER KECIL -->
+<header class="bg-white dark:bg-gray-800 px-4 py-4 shadow-sm sticky top-0 z-10">
+  <h1 class="text-sm font-semibold">Pengaturan</h1>
+  <p class="text-xs text-gray-500">Rachma Laundry Mart</p>
+</header>
+
+<!-- FOTO APLIKASI / KASIR -->
+<section class="px-4 mt-4">
+  <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow">
+    <p class="text-xs text-gray-500 mb-3">Foto Kasir / Aplikasi</p>
+
+    <div class="flex items-center gap-4">
+      <img id="fotoApp"
+        class="w-20 h-20 rounded-xl object-cover border bg-gray-100">
+
+      <label class="text-xs bg-primary text-white px-4 py-2 rounded-xl cursor-pointer">
+        Ubah Foto
+        <input type="file" accept="image/*" hidden onchange="uploadFoto(event)">
+      </label>
+    </div>
+  </div>
+</section>
+
+<!-- WHATSAPP -->
+<section class="px-4 mt-4">
+  <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow space-y-3">
+    <p class="text-xs text-gray-500">WhatsApp Admin</p>
+
+    <input id="wa" placeholder="628xxxxxxxxxx"
+      class="w-full border rounded-xl p-2 text-sm">
+
+    <button onclick="simpanWA()"
+      class="w-full bg-primary text-white py-2 rounded-xl text-sm font-semibold">
+      Simpan WhatsApp
+    </button>
+  </div>
+</section>
+
+<!-- KEAMANAN -->
+<section class="px-4 mt-4">
+  <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow space-y-3">
+    <p class="text-xs text-gray-500">Keamanan Akses</p>
+
+    <input id="pin" type="password" placeholder="PIN Admin"
+      class="w-full border rounded-xl p-2 text-sm">
+
+    <button onclick="simpanPIN()"
+      class="w-full bg-primary text-white py-2 rounded-xl text-sm font-semibold">
+      Simpan PIN
+    </button>
+  </div>
+</section>
+
+<!-- MODE -->
+<section class="px-4 mt-4">
+  <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow">
+    <button onclick="toggleDark()"
+      class="w-full bg-gray-900 text-white py-2 rounded-xl text-sm font-semibold">
+      Mode Gelap / Terang
+    </button>
+  </div>
+</section>
+
+<!-- RESET -->
+<section class="px-4 mt-4">
+  <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow">
+    <button onclick="resetData()"
+      class="w-full bg-secondary text-white py-2 rounded-xl text-sm font-semibold">
+      Reset Data Aplikasi
+    </button>
+  </div>
+</section>
+
+<script>
+// FOTO
+function uploadFoto(e){
+  const reader = new FileReader()
+  reader.onload = () => {
+    fotoApp.src = reader.result
+    localStorage.setItem('fotoApp', reader.result)
+  }
+  reader.readAsDataURL(e.target.files[0])
+}
+
+// SIMPAN WA
+function simpanWA(){
+  localStorage.setItem('wa', wa.value)
+  alert('WhatsApp tersimpan')
+}
+
+// SIMPAN PIN
+function simpanPIN(){
+  localStorage.setItem('pin', pin.value)
+  alert('PIN tersimpan')
+}
+
+// DARK MODE
+function toggleDark(){
+  document.documentElement.classList.toggle('dark')
+  localStorage.setItem(
+    'dark',
+    document.documentElement.classList.contains('dark')
+  )
+}
+
+// RESET
+function resetData(){
+  if(confirm('Reset semua data aplikasi?')){
+    localStorage.clear()
+    location.reload()
+  }
+}
+
+// LOAD DATA
+window.onload = () => {
+  if(localStorage.getItem('fotoApp'))
+    fotoApp.src = localStorage.getItem('fotoApp')
+
+  if(localStorage.getItem('wa'))
+    wa.value = localStorage.getItem('wa')
+
+  if(localStorage.getItem('dark') === 'true')
+    document.documentElement.classList.add('dark')
+}
+</script>
+
+<div class="h-20"></div>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Deterjen Laundry | Rachma Laundry</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+    --primary:#dc2626;
+    --secondary:#991b1b;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",sans-serif;
+}
+
+body{
+    background:#f5f7fa;
+    color:#333;
+}
+
+header{
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:#fff;
+    padding:24px;
+    text-align:center;
+}
+
+section{
+    padding:30px 20px;
+    max-width:800px;
+    margin:auto;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#fff;
+    padding:24px;
+    border-radius:16px;
+    box-shadow:0 6px 16px rgba(0,0,0,.1);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+    border:2px solid var(--primary);
+    box-shadow:0 12px 24px rgba(220,38,38,.3);
+}
+
+.card h3{
+    color:var(--primary);
+    margin-bottom:8px;
+}
+
+.card p{
+    font-size:14px;
+    line-height:1.5;
+}
+
+.btn{
+    display:block;
+    margin-top:15px;
+    text-align:center;
+    padding:12px;
+    background:var(--primary);
+    color:#fff;
+    text-decoration:none;
+    border-radius:12px;
+    font-weight:bold;
+}
+
+.btn:hover{
+    background:var(--secondary);
+}
+
+footer{
+    background:#7f1d1d;
+    color:#fff;
+    text-align:center;
+    padding:16px;
+    margin-top:40px;
+    font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Deterjen Laundry</h1>
+<p>Deterjen berkualitas & aman untuk pakaian</p>
+</header>
+
+<section>
+<div class="cards">
+
+<!-- DETERJEN REGULER -->
+<div class="card">
+<h3>🧴 Deterjen Reguler</h3>
+<p>
+Cocok untuk pakaian sehari-hari. Membersihkan noda ringan
+dan menjaga warna pakaian.
+</p>
+<a class="btn"
+href="https://wa.me/6285712987757?text=Halo,%20saya%20ingin%20pesan%20Deterjen%20Reguler">
+Pesan Sekarang
+</a>
+</div>
+
+<!-- DETERJEN PREMIUM -->
+<div class="card">
+<h3>✨ Deterjen Premium</h3>
+<p>
+Daya bersih tinggi, wangi tahan lama,
+aman untuk bahan sensitif.
+</p>
+<a class="btn"
+href="https://wa.me/6285712987757?text=Halo,%20saya%20ingin%20pesan%20Deterjen%20Premium">
+Pesan Sekarang
+</a>
+</div>
+
+<!-- PEWANGI / SOFTENER -->
+<div class="card">
+<h3>🌸 Pewangi & Softener</h3>
+<p>
+Melembutkan serat kain dan memberikan aroma segar
+yang tahan lama.
+</p>
+<a class="btn"
+href="https://wa.me/6285712987757?text=Halo,%20saya%20ingin%20pesan%20Pewangi%20Laundry">
+Pesan Sekarang
+</a>
+</div>
+
+</div>
+</section>
+
+<footer>
+© 2026 Rachma Laundry
+</footer>
+
+</body>
+</html>

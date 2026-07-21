@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Rachma Laundry Mart</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#dc2626',
+            secondary: '#991b1b',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-100 text-gray-800 max-w-md mx-auto min-h-screen">
+
+<!-- HEADER -->
+<header class="bg-gradient-to-r from-primary to-secondary text-white p-5 rounded-b-3xl sticky top-0 z-10">
+  <div class="flex items-center space-x-3">
+    <img src="img/logo1.jpg" class="h-11 w-11 rounded-full shadow">
+    <div>
+      <h1 class="text-lg font-semibold">Rachma Laundry Mart</h1>
+      <p class="text-xs opacity-90">Laundry Bersih • Wangi • Profesional</p>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT RACHMA LAUNDRY -->
+<section class="-mt-10 px-4">
+  <div class="bg-white rounded-2xl shadow p-4 flex justify-between items-center gap-4">
+
+        <!-- ANIMASI -->
+    <style>
+      .fade-up {
+        opacity: 0;
+        transform: translateY(12px);
+        animation: fadeUp 0.7s ease-out forwards;
+      }
+      .delay-1 { animation-delay: .1s; }
+      .delay-2 { animation-delay: .2s; }
+      .delay-3 { animation-delay: .3s; }
+      .delay-4 { animation-delay: .4s; }
+
+      @keyframes fadeUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+
+    <div class="relative">
+      <span class="inline-block text-[11px] uppercase tracking-wide text-gray-400 fade-up delay-1">
+        Tentang Kami
+      </span>
+
+      <h2 class="text-lg font-bold text-primary mt-1 fade-up delay-2">
+        Rachma Laundry Mart
+      </h2>
+
+      <div class="h-1 w-10 bg-primary rounded-full mt-2 mb-2 fade-up delay-3"></div>
+
+      <p class="text-xs text-gray-600 leading-relaxed fade-up delay-4">
+        Rachma Laundry adalah layanan laundry profesional yang melayani
+        <span class="font-medium text-gray-700">cuci, setrika, express, serta antar jemput</span>.
+        Kami berkomitmen menjaga kebersihan, kerapihan, dan kepuasan pelanggan
+        dengan pelayanan cepat dan hasil maksimal.
+      </p>
+
+      <div class="flex gap-2 mt-3 text-[11px] fade-up delay-4">
+        <span class="bg-red-50 text-primary px-2 py-1 rounded-full">🧺 Bersih</span>
+        <span class="bg-red-50 text-primary px-2 py-1 rounded-full">🌸 Wangi</span>
+        <span class="bg-red-50 text-primary px-2 py-1 rounded-full">⚡ Cepat</span>
+      </div>
+    </div>
+
+
+    <a href="https://wa.me/6285712987757"
+       class="bg-primary text-white px-4 py-2 rounded-xl text-sm whitespace-nowrap">
+      Hubungi
+    </a>
+
+  </div>
+</section>
+
+
+<!-- MENU UTAMA -->
+<section class="px-4 mt-6">
+  <div class="grid grid-cols-4 gap-4 text-center text-xs font-medium">
+
+    <a href="cucikering.html"
+       class="bg-white p-3 rounded-2xl shadow active:scale-95 block">
+      <div class="text-2xl mb-1">🧺</div>
+      Cuci
+    </a>
+
+    <a href="setrika.html"
+       class="bg-white p-3 rounded-2xl shadow active:scale-95 block">
+      <div class="text-2xl mb-1">👕</div>
+      Setrika
+    </a>
+
+    <a href="ekspress.html"
+       class="bg-white p-3 rounded-2xl shadow active:scale-95 block">
+      <div class="text-2xl mb-1">⚡</div>
+      Express
+    </a>
+
+    <a href="antarjemput.html"
+       class="bg-white p-3 rounded-2xl shadow active:scale-95 block">
+      <div class="text-2xl mb-1">🚚</div>
+      Jemput
+    </a>
+
+    <a href="deterjen.html" 
+       class="bg-white p-3 rounded-2xl shadow active:scale-95 block">
+      <div class="text-2xl mb-1">🧴</div>
+      Deterjen
+    </a>
+
+    <a href="pewangi.html"
+       class="bg-white p-3 rounded-2xl shadow active:scale-95 block">
+      <div class="text-2xl mb-1">🌸</div>
+      Pewangi
+    </a>
+
+    <a href="mesincuci.html "
+       class="bg-white p-3 rounded-2xl shadow active:scale-95 block">
+      <div class="text-2xl mb-1">🌀</div>
+      Mesin
+    </a>
+
+    <a href="contact.html"
+       class="bg-white p-3 rounded-2xl shadow active:scale-95 block">
+      <div class="text-2xl mb-1">☎️</div>
+      Kontak
+    </a>
+   <a href="cashier.html" 
+   class="bg-white p-3 rounded-2xl shadow active:scale-95 block">
+    <div class="text-2xl mb-1">🧾</div>
+    Kasir
+   </a>
+
+   <a href="karyawan.html"
+   class="bg-white p-3 rounded-2xl box-shadow active:scale-95">
+  <div class="text-2xl mb-3">📄</div>
+  karyawan
+  </a>
+  <a href="dashboard.html" 
+  class="bg-white p-3 rounded-b-2xl box-shadow active:scale-95">
+  <div class="text-2xl mb-2">📊</div>
+  Dashboard
+</a>
+  <a href="setting.html"
+  class="bg-white p-2 rounded-2xl box-shadow active:initial-scale">
+  <div class="text-2xl mb-2">⚙️</div> 
+  Setting
+  </a>
+
+  </div>
+</section>
+
+<!-- INFO BANNER -->
+<section class="px-4 mt-6">
+  <div class="bg-primary text-white rounded-2xl p-4 text-sm shadow">
+    🧼 <strong>Info Rachma Laundry</strong><br>
+    Terima laundry kiloan, satuan, stroller & bed cover.<br>
+    Antar jemput area Depok & sekitarnya.
+  </div>
+</section>
+
+<!-- LAYANAN -->
+<section class="px-4 mt-6">
+  <h3 class="font-semibold mb-3">Layanan Unggulan</h3>
+  <div class="bg-white rounded-2xl shadow p-4 text-sm space-y-2">
+    ✅ Laundry Kiloan & Satuan<br>
+    ✅ Laundry Express<br>
+    ✅ Cuci Stroller & Selimut<br>
+    ✅ Penjualan Peralatan Laundry
+  </div>
+</section>
+
+<!-- JAM OPERASIONAL -->
+<section class="px-4 mt-6">
+  <h3 class="font-semibold mb-3">Jam Operasional</h3>
+  <div class="bg-white rounded-2xl shadow p-4 text-sm">
+    ⏰ 06.00 – 20.00 WIB<br>
+    📍 Pancoran Mas, Depok<br>
+    📞 0857-1298-7757
+  </div>
+</section>
+
+<!-- BOTTOM NAV -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white border-t flex justify-around py-2 text-xs max-w-md mx-auto">
+  <a href="home.html" class="text-primary text-center">
+    <div class="text-xl">🏠</div>
+    Home
+  </a>
+  <a href="about.html" class="text-primary text-center" >
+    <div class="text-xl">👤</div>
+    About
+  </a>
+  <a href="layanan.html" class="text-center">
+    <div class="text-xl">🧺</div>
+    Layanan
+  </a>
+  <a href="produk.html" class="text-center">
+    <div class="text-xl">🛒</div>
+    Produk
+  </a>
+  <a href="contact.html" class="text-center">
+    <div class="text-xl">☎️</div>
+    Kontak
+  </a>
+</nav>
+
+<div class="h-24"></div>
+
+</body>
+</html>

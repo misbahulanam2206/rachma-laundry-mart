@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Layanan | Rachma Laundry Mart</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: '#7e22ce',
+        secondary: '#dc2626',
+      },
+      animation: {
+        fadeUp: 'fadeUp .6s ease-out forwards',
+        pulseSoft: 'pulseSoft 1.5s infinite'
+      },
+      keyframes: {
+        fadeUp: {
+          '0%': { opacity: '0', transform: 'translateY(20px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' }
+        },
+        pulseSoft: {
+          '0%,100%': { transform: 'scale(1)' },
+          '50%': { transform: 'scale(1.05)' }
+        }
+      }
+    }
+  }
+}
+</script>
+</head>
+
+<body class="bg-gray-100 text-gray-800 overflow-x-hidden">
+
+<!-- HEADER -->
+<header class="bg-gradient-to-r from-primary to-secondary text-white p-5 rounded-b-3xl shadow-lg animate-fadeUp">
+  <h1 class="text-2xl font-bold">Layanan</h1>
+  <p class="text-sm opacity-90">Rachma Laundry Mart</p>
+</header>
+
+<!-- SERVICES -->
+<main class="p-4 space-y-4 pb-28">
+
+  <!-- ITEM -->
+  <div class="service-card">
+    <div class="text-3xl">👕</div>
+    <div class="flex-1">
+      <h3 class="font-semibold text-lg">Laundry Kiloan</h3>
+      <p class="text-sm text-gray-600">Cuci bersih, wangi, dan higienis.</p>
+    </div>
+    <span class="price">Rp7k/kg</span>
+  </div>
+
+  <div class="service-card">
+    <div class="text-3xl">👔</div>
+    <div class="flex-1">
+      <h3 class="font-semibold text-lg">Cuci + Setrika</h3>
+      <p class="text-sm text-gray-600">Pakaian rapi dan siap pakai.</p>
+    </div>
+    <span class="price">Rp10k/kg</span>
+  </div>
+
+  <div class="service-card">
+    <div class="text-3xl">⚡</div>
+    <div class="flex-1">
+      <h3 class="font-semibold text-lg">Laundry Express</h3>
+      <p class="text-sm text-gray-600">Selesai 6–12 jam.</p>
+    </div>
+    <span class="price">Same Day</span>
+  </div>
+
+  <div class="service-card">
+    <div class="text-3xl">🧸</div>
+    <div class="flex-1">
+      <h3 class="font-semibold text-lg">Laundry Khusus</h3>
+      <p class="text-sm text-gray-600">Boneka, bedcover, karpet.</p>
+    </div>
+    <span class="price">Special</span>
+  </div>
+
+  <div class="service-card">
+    <div class="text-3xl">🚚</div>
+    <div class="flex-1">
+      <h3 class="font-semibold text-lg">Antar Jemput</h3>
+      <p class="text-sm text-gray-600">Gratis area tertentu.</p>
+    </div>
+    <span class="price">Free*</span>
+  </div>
+
+  <div class="service-card">
+    <div class="text-3xl">🌸</div>
+    <div class="flex-1">
+      <h3 class="font-semibold text-lg">Perawatan Premium</h3>
+      <p class="text-sm text-gray-600">Batik, jas & kain sensitif.</p>
+    </div>
+    <span class="price">Premium</span>
+  </div>
+
+</main>
+
+<!-- CTA -->
+<div class="fixed bottom-0 left-0 right-0 bg-white p-4 shadow-xl">
+  <button onclick="order()"
+    class="w-full bg-secondary text-white py-4 rounded-2xl font-semibold text-lg animate-pulseSoft active:scale-95 transition">
+    Pesan via WhatsApp
+  </button>
+</div>
+
+<script>
+function order(){
+  const phone = "6285712987757";
+  const msg = "Halo Rachma Laundry Mart, saya ingin memesan layanan laundry.";
+  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank");
+}
+</script>
+
+<style>
+.service-card{
+  display:flex;
+  gap:16px;
+  align-items:center;
+  background:white;
+  padding:16px;
+  border-radius:1.25rem;
+  box-shadow:0 4px 10px rgba(0,0,0,.08);
+  animation:fadeUp .6s ease forwards;
+  transition:.25s;
+}
+.service-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 8px 18px rgba(0,0,0,.12);
+}
+.price{
+  font-weight:600;
+  color:#7e22ce;
+  font-size:.875rem;
+}
+</style>
+
+</body>
+</html>

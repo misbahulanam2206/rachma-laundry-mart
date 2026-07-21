@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Rachma Laundry</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    :root{
+      --red:#dc2626;
+      --darkred:#991b1b;
+      --soft:#fee2e2;
+      --dark:#111827;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Segoe UI',system-ui,sans-serif;
+    }
+
+    body{
+      background:#fef2f2;
+      color:#1f2937;
+      max-width:420px;
+      margin:auto;
+      min-height:100vh;
+    }
+
+    /* HEADER */
+    header{
+      background:linear-gradient(160deg,var(--red),var(--darkred));
+      color:white;
+      padding:26px 20px 110px;
+      border-radius:0 0 36px 36px;
+      position:relative;
+      text-align:left;
+    }
+
+    header h1{
+      font-size:24px;
+      font-weight:700;
+    }
+
+    header p{
+      font-size:13px;
+      opacity:.9;
+      margin-top:4px;
+    }
+
+    /* HERO FLOAT */
+    .hero{
+      background:white;
+      margin:-80px 16px 0;
+      padding:22px;
+      border-radius:26px;
+      box-shadow:0 20px 40px rgba(220,38,38,.25);
+    }
+
+    .hero h2{
+      font-size:20px;
+      margin-bottom:10px;
+      color:var(--red);
+    }
+
+    .hero p{
+      font-size:14px;
+      line-height:1.6;
+      color:#6b7280;
+      margin-bottom:18px;
+    }
+
+    .hero a{
+      display:block;
+      background:var(--red);
+      color:white;
+      text-align:center;
+      padding:16px;
+      border-radius:16px;
+      text-decoration:none;
+      font-weight:600;
+      transition:.3s;
+    }
+
+    .hero a:hover{
+      background:var(--darkred);
+      transform:translateY(-2px);
+    }
+
+    /* QUICK ACTION */
+    .quick{
+      margin:26px 16px;
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:14px;
+    }
+
+    .quick a{
+      background:white;
+      padding:18px;
+      border-radius:20px;
+      text-decoration:none;
+      color:var(--dark);
+      box-shadow:0 8px 20px rgba(0,0,0,.08);
+      transition:.3s;
+    }
+
+    .quick a:hover{
+      transform:translateY(-4px);
+      box-shadow:0 16px 32px rgba(220,38,38,.25);
+    }
+
+    .quick span{
+      font-size:24px;
+      display:block;
+      margin-bottom:6px;
+    }
+
+    /* PROMO */
+    .promo{
+      background:linear-gradient(135deg,var(--red),var(--darkred));
+      margin:20px 16px;
+      padding:20px;
+      border-radius:24px;
+      color:white;
+      box-shadow:0 16px 32px rgba(220,38,38,.4);
+    }
+
+    /* SECTION */
+    section{
+      margin:28px 16px;
+    }
+
+    section h3{
+      font-size:16px;
+      margin-bottom:12px;
+      color:var(--red);
+    }
+
+    .card{
+      background:white;
+      border-radius:22px;
+      padding:18px;
+      box-shadow:0 8px 20px rgba(0,0,0,.08);
+      font-size:14px;
+      line-height:1.6;
+    }
+
+    /* BOTTOM NAV */
+    nav{
+      position:fixed;
+      bottom:0;
+      left:0;
+      right:0;
+      max-width:420px;
+      margin:auto;
+      background:white;
+      border-top:1px solid #fecaca;
+      display:flex;
+      justify-content:space-around;
+      padding:10px 0;
+      font-size:11px;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:#9ca3af;
+      text-align:center;
+    }
+
+    nav a.active{
+      color:var(--red);
+      font-weight:600;
+    }
+
+    nav span{
+      font-size:20px;
+      display:block;
+    }
+
+    .space{
+      height:90px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Rachma Laundry</h1>
+  <p>Solusi Laundry Modern & Terpercaya</p>
+</header>
+
+<div class="hero">
+  <h2>Laundry Bersih Tanpa Repot</h2>
+  <p>
+    Kami siap menjemput dan mengantar laundry Anda dengan hasil rapi, wangi, dan cepat.
+  </p>
+  <a href="https://wa.me/6285712987757">🚚 Pesan Antar Jemput</a>
+</div>
+
+<div class="quick">
+  <a href="laundrykiloan.html""><span>🧺</span>Laundry Kiloan</a>
+  <a href="ekspress.html"><span>⚡</span>Express</a>
+  <a href="satuan.html"><span>👕</span>Satuan</a>
+  <a href="produk.html"><span>🧴</span>Produk</a>
+</div>
+
+<div class="info tentang Rachma Laundry mart">
+  <section></section>
+
+</div>
+
+
+
+<section>
+  <h3>Kenapa Pilih Kami?</h3>
+  <div class="card">
+    ✅ Mesin modern & higienis<br>
+    ✅ Pewangi premium<br>
+    ✅ Harga transparan<br>
+    ✅ Antar jemput cepat
+  </div>
+</section>
+
+<section>
+  <h3>Jam Operasional</h3>
+  <div class="card">
+    ⏰ 06.00 – 20.00 WIB<br>
+    📍 Pancoran Mas, Depok<br>
+    📞 0857-1298-7757
+  </div>
+</section>
+
+<div class="space"></div>
+
+<nav>
+  <a class="active" href="#"><span>🏠</span>Home</a>
+  <a href="#"><span>🧺</span>Layanan</a>
+  <a href="#"><span>🛒</span>Produk</a>
+  <a href="#"><span>☎️</span>Kontak</a>
+</nav>
+
+</body>
+</html>
